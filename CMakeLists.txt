@@ -21,10 +21,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Extension name
 set(EXTENSION_NAME "vsql_oauth2")
 
-# Find VillageSQL SDK. As of SDK v0.0.8 the default include/ tree ships the
-# headers for this extension's three preview capabilities (vsql::preview::auth,
-# vsql::status_var, vsql::sys_var), so no dev-headers opt-in is needed. They
-# are still preview capabilities: their API and ABI may change.
+# Find VillageSQL SDK.
+# Build against include-dev, the headers of the server this SDK came from. The
+# default tree is a frozen snapshot, and a preview capability can move past it:
+# its sys_var descriptor is no longer the one a current server accepts, so
+# INSTALL EXTENSION fails with "no matching ABI version for capability
+# 'vsql::sys_var'".
+set(VSQL_USE_DEV_ABI ON)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 find_package(VillageSQL REQUIRED)
 
