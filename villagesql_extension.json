@@ -1,0 +1,39 @@
+{
+  "name": "vsql_oauth2",
+  "label": "vsql_oauth2",
+  "version": "0.0.7",
+  "description": "OAuth2/OIDC JWT authentication method for VillageSQL",
+  "maturity": "stable",
+  "license": "GPL-2.0",
+  "author": "VillageSQL Contributors",
+  "build_model": "cmake",
+  "abi_status": "dev",
+  "build_packages": {
+    "apt": [
+      "libssl-dev",
+      "libcurl4-openssl-dev"
+    ],
+    "brew": [
+      "openssl@3",
+      "curl"
+    ]
+  },
+  "runtime_packages": {
+    "apt": [
+      "libssl3t64",
+      "libcurl4t64"
+    ],
+    "brew": [
+      "openssl@3",
+      "curl"
+    ]
+  },
+  "external_sources": [
+    {
+      "name": "jwt-cpp",
+      "kind": "git",
+      "repo": "https://github.com/Thalhammer/jwt-cpp",
+      "sha": "0a503e75084cfdb48cc2186e6b961444eb819007"
+    }
+  ]
+}
